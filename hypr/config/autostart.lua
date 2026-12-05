@@ -19,9 +19,11 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("wl-clip-persist --clipboard regular")              -- clipboard tetap hidup saat app sumber ditutup
     hl.exec_cmd("hypridle")                                         -- idle / auto-lock (baca ~/.config/hypr/hypridle.conf)
     hl.exec_cmd("hyprsunset")                                       -- filter cahaya biru (baca ~/.config/hypr/hyprsunset.conf)
-    hl.exec_cmd("nm-applet --indicator")                            -- tray jaringan
+    -- nm-applet & blueman-applet dimatikan: bar Noctalia sudah punya widget
+    -- network + bluetooth (tray jadi dobel, ~175 MB terbuang).
+    --hl.exec_cmd("nm-applet --indicator")                          -- tray jaringan
     hl.exec_cmd("udiskie --no-automount --smart-tray")              -- auto-mount USB/card reader
-    hl.exec_cmd("blueman-applet")                                   -- tray bluetooth
+    --hl.exec_cmd("blueman-applet")                                 -- tray bluetooth
     hl.exec_cmd("/home/arianeve/.local/lib/hyde/batterynotify.lua") -- notifikasi baterai (script HyDE, dipakai kembali)
 
 end)
